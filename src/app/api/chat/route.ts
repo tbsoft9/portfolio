@@ -5,9 +5,9 @@ import path from 'path';
 
 const openai = new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
-  apiKey: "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",
+  apiKey: process.env.OPENROUTER_API_KEY || "",
   defaultHeaders: {
-    "HTTP-Referer": "http://localhost:3000",
+    "HTTP-Referer": process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000",
     "X-Title": "NextJS Portfolio Chatbot",
   },
 });
